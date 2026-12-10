@@ -1,0 +1,2 @@
+# Preserve the small verification logs in this directory.
+!*.log

@@ -1,0 +1,15 @@
+test_configuration_must_be_a_mapping (test_config.ConfigTests) ... ok
+test_empty_languages_are_rejected (test_config.ConfigTests) ... ok
+test_language_is_required_and_has_a_valid_type (test_config.ConfigTests) ... ok
+test_malformed_codes_are_rejected (test_config.ConfigTests) ... ok
+test_multiple_languages_are_rejected (test_config.ConfigTests) ... ok
+test_other_settings_are_preserved (test_config.ConfigTests) ... ok
+test_shipped_configuration_normalizes_to_one_language (test_config.ConfigTests) ... ok
+test_string_and_list_normalize (test_config.ConfigTests) ... ok
+test_supported_code_formats_preserve_spelling (test_config.ConfigTests) ... ok
+test_surrounding_whitespace_is_trimmed (test_config.ConfigTests) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.107s
+
+OK
