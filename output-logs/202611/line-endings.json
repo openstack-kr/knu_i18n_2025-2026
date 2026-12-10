@@ -1,0 +1,10 @@
+{
+  "policy": "* text=auto eol=lf",
+  "text_files_with_crlf": [],
+  "bash_syntax_passed": [
+    "local/scripts/local.sh",
+    "openwebui/main.sh",
+    "validate/run.sh"
+  ],
+  "git_diff_check": "PASS"
+}

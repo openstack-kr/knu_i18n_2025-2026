@@ -1,0 +1,1 @@
+{"target_file": "test.po", "languages": ["ko_KR"], "llm": {"model": "mock", "mode": "ollama", "workers": 1, "start": 0, "end": -1, "batch_size": 5}, "examples": {"example_url": "", "example_file": "example.po"}}

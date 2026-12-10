@@ -1,0 +1,30 @@
+[
+  {
+    "case": "trimmed-string",
+    "shell_exit": 0,
+    "stdout": "[local.sh] Using config: <repo>/workspace/verification/trimmed-string-d05cadf7/settings ' sample.yaml\n\n[local.sh] pulling model: mock ...\n=== [1/2] Extracting untranslated strings into a .pot file ===\n[+] POT saved: ./pot/test.pot\n[*] Untranslated entries: 1\n\n=== [2/2] Translate .pot file ===\n=================================================\nTranslation Start, LLM: mock, Batch Size: 5\n=================================================\n\nUsing local POT file: ./pot/test.pot\n--- [ko_KR] Language Translation Start ---\n--- test.pot를 ko_KR로 번역 ---\n총 1개 entry를 1개 batch로 나누어 번역합니다. (Batch size: 5, Workers: 1)\n./po/mock/ko_KR/test.po가 저장되었습니다.\n---[ko_KR] Language Translation End (0.14s)---\n\n실험 로그 추가 완료: ./experiments.csv\nTotal translation time: 0.24s\n\n[local.sh] Completed successfully!\n",
+    "stderr": "\nTranslating batches [ko_KR]:   0%|          | 0/1 [00:00<?, ?batch/s]\nTranslating batches [ko_KR]: 100%|██████████| 1/1 [00:00<00:00, 13025.79batch/s]\n",
+    "merge_exit": 0,
+    "merged_language": "ko_KR",
+    "human_translation_preserved": true,
+    "status": "PASS"
+  },
+  {
+    "case": "single-item-list",
+    "shell_exit": 0,
+    "stdout": "[local.sh] Using config: <repo>/workspace/verification/single-item-list-c256bd4b/settings ' sample.yaml\n\n[local.sh] pulling model: mock ...\n=== [1/2] Extracting untranslated strings into a .pot file ===\n[+] POT saved: ./pot/test.pot\n[*] Untranslated entries: 1\n\n=== [2/2] Translate .pot file ===\n=================================================\nTranslation Start, LLM: mock, Batch Size: 5\n=================================================\n\nUsing local POT file: ./pot/test.pot\n--- [ko_KR] Language Translation Start ---\n--- test.pot를 ko_KR로 번역 ---\n총 1개 entry를 1개 batch로 나누어 번역합니다. (Batch size: 5, Workers: 1)\n./po/mock/ko_KR/test.po가 저장되었습니다.\n---[ko_KR] Language Translation End (0.18s)---\n\n실험 로그 추가 완료: ./experiments.csv\nTotal translation time: 0.28s\n\n[local.sh] Completed successfully!\n",
+    "stderr": "\nTranslating batches [ko_KR]:   0%|          | 0/1 [00:00<?, ?batch/s]\nTranslating batches [ko_KR]: 100%|██████████| 1/1 [00:00<00:00, 25420.02batch/s]\n",
+    "merge_exit": 0,
+    "merged_language": "ko_KR",
+    "human_translation_preserved": true,
+    "status": "PASS"
+  },
+  {
+    "case": "multiple-languages",
+    "shell_exit": 1,
+    "stdout": "[local.sh] Using config: <repo>/workspace/verification/multiple-languages-3a572a18/settings ' sample.yaml\n\n",
+    "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\n  File \"<repo>/workspace/verification/multiple-languages-3a572a18/src/utils.py\", line 52, in load_config\n    raise ValueError(\"local workflow requires exactly one language.\")\nValueError: local workflow requires exactly one language.\n",
+    "rejected_before_model_pull": true,
+    "status": "PASS"
+  }
+]

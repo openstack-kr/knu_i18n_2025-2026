@@ -1,0 +1,50 @@
+{
+  "base_commit": "16de2635be9ef22fe54293c6cce87673734e3982",
+  "working_tree_includes_uncommitted_fix": true,
+  "scope": "Local language configuration and mock workflow verification",
+  "llm_backend": "mock",
+  "real_llm_requests": false,
+  "configuration_tests": [
+    {
+      "python": "3.12.16",
+      "platform": "Windows",
+      "tests": 10,
+      "status": "PASS",
+      "log": "logs/config-python3.12.log"
+    },
+    {
+      "python": "3.10.21",
+      "platform": "Linux",
+      "tests": 10,
+      "status": "PASS",
+      "log": "logs/config-python3.10.log"
+    }
+  ],
+  "workflow_scenarios": {
+    "cases": 3,
+    "status": "PASS",
+    "results": "workflow-results.json"
+  },
+  "local_style": {
+    "status": "PASS",
+    "log": "logs/flake8.log"
+  },
+  "packages_linux": {
+    "Babel": "2.8.0",
+    "polib": "1.2.0",
+    "PyYAML": "6.0.4",
+    "ollama": "0.6.0",
+    "flake8": "7.4.1"
+  },
+  "source_sha256": {
+    "local/config.yaml": "5d038b22ec9d0721c43b844578443bf4c6fca6fa74ac12ab6e5901f90eb5fea0",
+    "local/requirements.txt": "c41a7b09d19ee8c5beac90bfb269d09cc76dda1f6fdce5bbafbaa712db72064a",
+    "local/scripts/local.sh": "77609db2a5b73cea10c9a14b6c7c7b987c9bbb8f5d73541cc86c98c52a3b969d",
+    "local/src/utils.py": "ae0336282c56db5a6c6d131f42f80dc6a23d7e04258ecc8b561e0fb8616d9b8c",
+    "local/src/filter_pot.py": "71baa39190106ad76d6a67db8b21e6d81a3906444d7a2006b36cd6ac0ab893af",
+    "local/src/translate.py": "a4ef15ee17748dea17e2b1b9ec552faec058f4556d01a260c7710806affd1a97",
+    "local/src/merge_po.py": "3f82964562cfd6b89e01ea3dc078244b869216cfab0b4efd4c257949e122bb1f",
+    "local/tests/test_config.py": "000fae2a73d399d198cb1b858b9c42e3f93af68980119be21b1feacd6963e05a",
+    "output/reproduce_workflow.py": "ff5cf2c565e972ba67db95bec6f44361ab39eeb7994346c26ec4e2b3a94b03e2"
+  }
+}
