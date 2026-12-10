@@ -6,6 +6,7 @@ import requests
 from babel.messages import pofile
 import csv
 import yaml
+import re
 
 GLOSSARY_URL = (
     "https://opendev.org/openstack/i18n"
@@ -29,8 +30,38 @@ def _download_file(url, dest_path, label):
 
 
 def load_config(path="config.yaml"):
+    """Load local settings with exactly one normalized language code.
+
+    Accept a code string or a one-item list. Validate code syntax without
+    relying on Babel's locale database, which lacks some supported codes.
+    """
     with open(path, 'r', encoding='utf-8') as f:
-        return yaml.safe_load(f)
+        config = yaml.safe_load(f)
+
+    if not isinstance(config, dict):
+        raise ValueError("Configuration must be a YAML mapping.")
+
+    languages = config.get("languages")
+    if isinstance(languages, str):
+        languages = [languages]
+    elif not isinstance(languages, list):
+        raise ValueError(
+            "languages must be a language code string or a one-item list.")
+
+    if len(languages) != 1:
+        raise ValueError("local workflow requires exactly one language.")
+
+    language = languages[0]
+    if not isinstance(language, str) or not language.strip():
+        raise ValueError("languages must contain a non-empty string.")
+
+    language = language.strip()
+    if not re.fullmatch(r"[A-Za-z]{2,3}(?:_[A-Za-z0-9]{2,8})*", language):
+        raise ValueError(
+            f"Invalid language code {language!r}; use a code such as ko_KR.")
+
+    config["languages"] = [language]
+    return config
 
 
 def load_glossary(lang, glossary_dir="./glossary"):

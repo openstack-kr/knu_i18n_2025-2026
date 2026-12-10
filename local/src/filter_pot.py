@@ -33,13 +33,7 @@ if __name__ == "__main__":
 
     cfg = load_config(args.config)
 
-    languages = cfg.get("languages")
-
-    if isinstance(languages, list):
-        # 지금은 한 개만 쓴다고 가정하고 첫 번째 사용
-        lang = languages[0]
-    else:
-        lang = languages
+    lang = cfg["languages"][0]
 
     target_file = cfg["target_file"]
     # target_file (po, pot) 확장자 분리

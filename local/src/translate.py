@@ -425,12 +425,7 @@ if __name__ == "__main__":
     # -----------------------------
     # languages Config
     # -----------------------------
-    languages_cfg = cfg.get("languages")
-    if isinstance(languages_cfg, str):
-        LANGUAGES_TO_TRANSLATE = [
-            s.strip() for s in languages_cfg.split(',') if s.strip()]
-    else:
-        LANGUAGES_TO_TRANSLATE = languages_cfg
+    LANGUAGES_TO_TRANSLATE = cfg["languages"]
 
     # -----------------------------
     # LLM Config
