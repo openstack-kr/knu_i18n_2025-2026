@@ -38,7 +38,7 @@ def main():
 
         if not os.path.isfile(llm_path):
             print(f"[merge_po] ERROR: AI translation not found: {llm_path}")
-            print(f"[merge_po] Please run translation first!")
+            print("[merge_po] Please run translation first!")
             continue
 
         llm = polib.pofile(llm_path)

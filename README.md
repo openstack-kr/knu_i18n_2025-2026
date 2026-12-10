@@ -149,6 +149,12 @@ The local workflow documents **54 supported language codes**.
 languages: "ko_KR"
 ```
 
+The local configuration loader also accepts `languages: ["ko_KR"]`.
+It trims surrounding whitespace and returns a one-item language list to
+every local workflow step. Empty values, malformed codes, and multiple
+languages are rejected before translation starts. Codes use underscores
+for subtags, for example `ko_KR` or `zh_Hant_TW`.
+
 ### Choose Your Model
 
 #### Open-source models (default)
@@ -229,6 +235,13 @@ You can tune two major components:
 See [**CONTRIBUTING.md**](local/CONTRIBUTING.md) to learn how you can contribute.
 
 # 5. Code Formatting
+
+Run local configuration regression tests:
+
+```bash
+cd local/
+python -m unittest discover -s tests -v
+```
 
 Run PEP8 style checks:
 

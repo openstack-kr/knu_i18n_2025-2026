@@ -5,8 +5,27 @@ CONFIG_FILE=${1:-"config.yaml"}
 echo "[local.sh] Using config: $CONFIG_FILE"
 echo
 
+read_config() {
+  PYTHONPATH="./src${PYTHONPATH:+:$PYTHONPATH}" python - "$CONFIG_FILE" "$1" <<'PY'
+import sys
+from utils import load_config
+
+cfg = load_config(sys.argv[1])
+values = {
+    "model": cfg["llm"]["model"],
+    "language": cfg["languages"][0],
+    "target_file": cfg["target_file"],
+}
+print(values[sys.argv[2]])
+PY
+}
+
+# Validate settings before pulling a model or creating output files.
+LANG=$(read_config language)
+TARGET_FILE=$(read_config target_file)
+MODEL=$(read_config model)
+
 # 1) make sure the model is available in local ollama
-MODEL=$(grep 'model:' "$CONFIG_FILE" | head -n 1 | sed 's/.*model: "\(.*\)"/\1/')
 if command -v ollama >/dev/null 2>&1; then
   echo "[local.sh] pulling model: $MODEL ..."
   # if the model already exists, this is a quick no-op
@@ -15,18 +34,6 @@ else
   echo "[local.sh] warning: ollama is not installed or not in PATH. skipping model pull."
 fi
 
-# config에서 target 파일 경로 복원하여 존재 여부 확인
-LANG=$(python -c "
-import yaml, sys
-cfg = yaml.safe_load(open('$CONFIG_FILE'))
-langs = cfg['languages']
-print(langs[0] if isinstance(langs, list) else langs)
-")
-TARGET_FILE=$(python -c "
-import yaml
-cfg = yaml.safe_load(open('$CONFIG_FILE'))
-print(cfg['target_file'])
-")
 TRANS_PO="./data/target/${LANG}/${TARGET_FILE}"
 
 if [ ! -f "$TRANS_PO" ]; then
